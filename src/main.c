@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "vector.h"
 
 int main() {
@@ -11,7 +12,7 @@ int main() {
 	vector_push_back(&vec, 1);
 
 	while (vector_pop(&vec)) {
-		printf("%d\n", vec_at(&vec, vec.size));
+		printf("%d\n", vector_at(&vec, vec.size));
 	}
 
 	return 0;

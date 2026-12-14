@@ -1,5 +1,8 @@
 // vector.h decl here
+#include <stdlib.h>
 #include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
 
 typedef struct {
 	int* data;
@@ -8,7 +11,7 @@ typedef struct {
 } Vector;
 
 void vector_init(Vector*);
-void vector_resize(Vector*, size_t);
+bool vector_resize(Vector*, size_t);
 bool vector_destroy(Vector*);
 bool vector_push_back(Vector*, int);
 bool vector_pop(Vector*);
