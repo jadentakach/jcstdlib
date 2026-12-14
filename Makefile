@@ -3,13 +3,14 @@ TARGET_EXEC ?= jcstdlib
 BUILD_DIR ?= ./build
 SRC_DIRS ?= ./src
 
-SRCS := $(shell find $(SRC_DIRS) -nme *.c)
+SRCS := $(shell find $(SRC_DIRS) -name *.c)
 OBJS := $(SRCS:%=$(BUILD_DIR)/%.o)
 DEPS := $(OBJS:.o=.d)
 
 INC_DIRS := $(shell find $(SRC_DIRS) -type d)
 INC_FLAGS := $(addprefix -I,$(INC_DIRS))
 
+CFLAGS = -Wall -Wextra -Wpedantic -std=c23 -Iinclude
 CPPFLAGS ?= -MMD -MP
 
 $(BUILD_DIR)/$(TARGET_EXEC): $(OBJS)
