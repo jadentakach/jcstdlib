@@ -1,4 +1,5 @@
 // stack impl here
+#include "stack.h"
 
 void stack_init(Stack* stack) {
 	stack->data = NULL;
@@ -37,20 +38,19 @@ bool stack_push(Stack* stack, int value) {
 	return true;
 }
 
-int* stack_pop(Stack* stack) {
-	if (stack->size == 0) return NULL;
-	if (stack->capacity == 0) return NULL;
+int stack_pop(Stack* stack) {
+	if (stack->size == 0) return -1;
+	if (stack->capacity == 0) return -1;
 
 	int ret = stack->data[stack->size];
 	stack->size--;
 
-	return &ret;
+	return ret;
 }
 
-int* stack_read(Stack* stack) {
-	if (stack->size == 0) return NULL;
-	if (stack->capacity == 0) return NULL;
+int stack_read(Stack* stack) {
+	if (stack->size == 0) return -1;
+	if (stack->capacity == 0) return -1;
 
-	int ret = stack->data[stack->size];
-	return &ret;
+	return stack->data[stack->size];
 }
