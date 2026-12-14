@@ -10,7 +10,7 @@ void vector_init(Vector* vector) {
 bool vector_resize(Vector* vector, size_t new_capacity) {
 	if (vector->capacity >= new_capacity) return true;
 
-	int* new_data = realloc(vector->data, new_capacity);
+	int* new_data = realloc(vector->data, new_capacity * sizeof(int));
 	if (!new_data) return false;
 
 	vector->data = new_data;
