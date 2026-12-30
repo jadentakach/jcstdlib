@@ -1,12 +1,5 @@
 #include "map.h"
 
-void* jalloc(size_t size) {
-        if ((size + offset) > MAX_SIZE) return NULL;
-        void* pointer = &arena[offset];
-        offset += size;
-        return pointer;
-}
-
 void int_result_init(struct int_result_t* int_result) {
         int_result->error = 0;
 }
